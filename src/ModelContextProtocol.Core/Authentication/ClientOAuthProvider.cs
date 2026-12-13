@@ -528,7 +528,7 @@ internal sealed partial class ClientOAuthProvider : McpHttpClient
             AuthorizationServerMetadata? metadata;
             try
             {
-                var response = await _httpClient.GetAsync(wellKnownEndpoint, cancellationToken).ConfigureAwait(false);
+                using var response = await _httpClient.GetAsync(wellKnownEndpoint, cancellationToken).ConfigureAwait(false);
                 if (!response.IsSuccessStatusCode)
                 {
                     continue;
